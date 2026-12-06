@@ -34,12 +34,12 @@ This task follows on from Task 1 of the lab, and uses the app in `src/samples.R`
 
 At the moment, the app draws a new sample every time $\mu_1$ or $\mu_2$ changes, so the points jump around as well as moving.
 
-- [ ] Copy `src/samples.R` to a new file, `src/resample.R`. Change the copy so that changing $\mu_1$ or $\mu_2$ moves the *same* points, and a new sample is drawn only when the user presses a "Draw a new sample" button. Use an `actionButton`, `observeEvent` and a `reactiveVal`. (Hint: if `z` is drawn with `rnorm(10)`, then `mu + z` is a sample with mean `mu` and standard deviation 1.)
-- [ ] Sketch the reactive graph of your new app. What re-runs when the user changes $\mu_1$? What re-runs when they press the button?
-- [ ] Your `reactiveVal` probably holds the standard normal sample (`z`), not the sample that is plotted. Why would it be a bad idea to store the plotted sample in the `reactiveVal` instead?
+- [x] Copy `src/samples.R` to a new file, `src/resample.R`. Change the copy so that changing $\mu_1$ or $\mu_2$ moves the *same* points, and a new sample is drawn only when the user presses a "Draw a new sample" button. Use an `actionButton`, `observeEvent` and a `reactiveVal`. (Hint: if `z` is drawn with `rnorm(10)`, then `mu + z` is a sample with mean `mu` and standard deviation 1.)
+- [x] Sketch the reactive graph of your new app. What re-runs when the user changes $\mu_1$? What re-runs when they press the button?
+- [x] Your `reactiveVal` probably holds the standard normal sample (`z`), not the sample that is plotted. Why would it be a bad idea to store the plotted sample in the `reactiveVal` instead?
 
 ::: {.solution}
-
+it would be a bad idea to hold the plotted sample because then the mu wouldn't change. 
 :::
 
 ### Task 3: Choosing the Filter Variable

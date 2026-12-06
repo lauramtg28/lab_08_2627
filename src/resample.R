@@ -22,13 +22,14 @@ server <- function(input, output, session) {
   samples <- reactiveVal(NULL)
   
   observeEvent(input$button, {samples(tibble(
-    x1 = rnorm(10, input$mu1, 1),
-    x2 = rnorm(10, input$mu2, 1)
+    x1 = rnorm(10, 0, 1),
+    x2 = rnorm(10, 0, 1)
   ))
   })
+  
   output$plot <- renderPlot({
     req(samples())
-      ggplot(samples(), aes(x = x1, y = x2)) +
+      ggplot(samples(), aes(x = input$mu1 + x1, y = input$mu2 + x2)) +
         geom_point() +
         coord_cartesian(xlim = c(-5, 5), ylim = c(-5, 5))
     },
@@ -37,16 +38,20 @@ server <- function(input, output, session) {
   
   output$means <- renderText({
     req(samples())
+    df <- samples()
     paste(
       "Sample means:",
-      round(mean(samples()$x1), 2), "and",
-      round(mean(samples()$x2), 2)
+      round(mean(df$x1 + input$mu1), 2), "and",
+      round(mean(df$x2 + input$mu2), 2)
     )
   })
   
   output$table <- renderTable({
     req(samples())
-    samples()
+    df <- samples()
+    df$x1 <- df$x1 + input$mu1
+    df$x2 <- df$x2 + input$mu2
+    df
     })
 }
 
