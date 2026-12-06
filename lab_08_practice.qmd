@@ -19,13 +19,13 @@ This task follows on from Task 1 of the lab.
 
 The file `src/samples.R` contains the app from the Reactive Expressions section of the [Week 8 notes](https://soton-fds.github.io/week08.html), with two changes: it draws a sample of only 10 points, and it also displays them in a table.
 
-- [ ] Run the app and change $\mu_1$ a few times. Check that the plot, the sample means and the table all describe the same points.
-- [ ] Copy `src/samples.R` to a new file, `src/samples_no_reactive.R`. In the copy, remove the reactive expression `samples()` from the server: instead, draw the sample inside each of the three `render*` functions. Run the new app. What has gone wrong?
-- [ ] Explain what you have seen, using the reactive graph of each version of the app.
-- [ ] Suppose you tried to fix the problem by calling `set.seed(1)` at the start of each `render*` function. Would the outputs agree? Why is a reactive expression still the better solution?
+- [x] Run the app and change $\mu_1$ a few times. Check that the plot, the sample means and the table all describe the same points.
+- [x] Copy `src/samples.R` to a new file, `src/samples_no_reactive.R`. In the copy, remove the reactive expression `samples()` from the server: instead, draw the sample inside each of the three `render*` functions. Run the new app. What has gone wrong?
+- [x] Explain what you have seen, using the reactive graph of each version of the app.
+- [x] Suppose you tried to fix the problem by calling `set.seed(1)` at the start of each `render*` function. Would the outputs agree? Why is a reactive expression still the better solution?
 
 ::: {.solution}
-
+Damn. The values don't match. Who'd have thought. This is because the values are being created with a different random start. We could add set seed but the reactive is best as it guarantees the values are all the same values. 
 :::
 
 ### Task 2: A Resample Button
