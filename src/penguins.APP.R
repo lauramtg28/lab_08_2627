@@ -44,11 +44,25 @@ server <- function(input, output, session) {
     penguins |>
       filter(species == input$species)
   })
+  chosen_x_axis <- reactive({
+    case_when(input$x_axis == "bill_length_mm" ~ c(32, 60), 
+              input$x_axis == "bill_depth_mm" ~ c(12,22),
+              input$x_axis == "flipper_length_mm" ~ c(170, 240),
+              input$x_axis == "body_mass_g" ~ c(2500, 6500), 
+              TRUE ~ c(2007, 2009))
+  })
+  chosen_y_axis <- reactive({
+    case_when(input$y_axis == "bill_length_mm" ~ c(32, 60), 
+              input$y_axis == "bill_depth_mm" ~ c(12,22),
+              input$y_axis == "flipper_length_mm" ~ c(170, 240),
+              input$y_axis == "body_mass_g" ~ c(2500, 6500), 
+              TRUE ~ c(2007, 2009))
+  })
   
   output$plot <- renderPlot({
     plot <- ggplot(chosen_penguins(), aes(x = .data[[input$x_axis]], y = .data[[input$y_axis]], colour = .data[[input$colour]])) +
       geom_point() +
-      coord_cartesian() +
+      coord_cartesian(xlim = chosen_x_axis(), ylim = chosen_y_axis())+
       labs(
         title = paste(input$plot_title),
         x = input$plot_x,
